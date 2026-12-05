@@ -4,11 +4,39 @@
 import { type ContributionHandle } from "@coffic/cosy-kernel";
 /**
  * 插件声明的「不要索引」规则。
+ *
+ * 规则以「逻辑路径前缀」表达，**不含语言段**：插件声明 `/about`，
+ * 而不是 `/zh-cn/about`，语言前缀由提供方按当前语言目录展开。
  */
 export interface CrawlRule {
+    /**
+     * 逻辑路径，以 `/` 开头且不含语言段，例如 `/about`。
+     *
+     * 匹配语义由 `exact` 决定：默认是**路径段边界前缀**，`/about` 命中
+     * `/about` 与 `/about/team`，但不命中 `/aboutus`。
+     */
     readonly path: string;
+    /** 声明原因，用于诊断与 robots.txt 注释输出。 */
     readonly reason?: string;
+    /**
+     * 是否只匹配该路径本身（不包含子路径）。
+     *
+     * 用于「语言跳转存根」这类场景：`/about` 是存根，而 `/meta/about`
+     * 是真实内容页——此时必须 `exact: true` 做精确匹配。
+     */
     readonly exact?: boolean;
+    /**
+     * 规则作用范围，默认 `"localized"`。
+     *
+     * - `"localized"`：匹配前剥离语言前缀，一条规则覆盖全部语言版本
+     *   （`/about` 同时命中 `/about`、`/zh-cn/about`、`/en/about`）。
+     * - `"bare"`：**不剥离语言前缀**，只匹配不带语言段的那条路径。
+     *
+     * 后者的必要性：站点可能存在「裸路径是语言跳转存根、语言前缀路径才是
+     * 真实页面」的情况——`/products` 是 302 存根，而 `/en/products`、
+     * `/zh-cn/products` 是真实产品目录页。若按 `"localized"` 匹配，剥掉
+     * `/en` 后两者都是 `/products`，会把真实页面一并排除出 sitemap。
+     */
     readonly scope?: "localized" | "bare";
 }
 /**
@@ -31,11 +59,11 @@ export declare function stripLocalePrefix(pathname: string, locales: readonly st
  */
 export declare function matchesCrawlPrefix(path: string, prefix: string): boolean;
 /**
+ * 判断某逻辑路径是否命中单条规则（前缀或精确，由 rule.exact 决定）。
+ */
+export declare function matchesCrawlRule(path: string, rule: CrawlRule): boolean;
+/**
  * 判断某路径是否命中任一 noindex 规则。
  */
 export declare function shouldNoindexPath(rules: readonly CrawlRule[], pathname: string, locales: readonly string[]): boolean;
-/**
- * 判断给定路径是否匹配某条 CrawlRule。
- */
-export declare function matchesCrawlRule(pathname: string, rule: CrawlRule): boolean;
 //# sourceMappingURL=crawl.d.ts.map

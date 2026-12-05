@@ -36,26 +36,30 @@ export function matchesCrawlPrefix(path, prefix) {
     return path === prefix || path.startsWith(`${prefix}/`);
 }
 /**
+ * 判断某逻辑路径是否命中单条规则（前缀或精确，由 rule.exact 决定）。
+ */
+export function matchesCrawlRule(path, rule) {
+    const rulePath = normalizeCrawlPath(rule.path);
+    return rule.exact
+        ? path === rulePath
+        : matchesCrawlPrefix(path, rulePath);
+}
+/**
+ * 判断某请求路径是否命中单条规则。
+ *
+ * `scope: "bare"` 的规则不剥离语言前缀——用于「裸路径是存根、语言前缀路径
+ * 才是真实页面」的场景（见 CrawlRule.scope 的说明）。
+ */
+function matchesPathRule(pathname, rule, locales) {
+    if (rule.scope === "bare") {
+        return matchesCrawlRule(normalizeCrawlPath(pathname), rule);
+    }
+    return matchesCrawlRule(stripLocalePrefix(pathname, locales), rule);
+}
+/**
  * 判断某路径是否命中任一 noindex 规则。
  */
 export function shouldNoindexPath(rules, pathname, locales) {
-    const logicalPath = stripLocalePrefix(pathname, locales);
-    return rules.some((rule) => matchesCrawlPrefix(logicalPath, normalizeCrawlPath(rule.path)));
-}
-/**
- * 判断给定路径是否匹配某条 CrawlRule。
- */
-export function matchesCrawlRule(pathname, rule) {
-    const { path, exact } = rule;
-    if (exact) {
-        return pathname === path;
-    }
-    if (pathname === path)
-        return true;
-    if (pathname.startsWith(path)) {
-        const nextChar = pathname[path.length];
-        return nextChar === "/";
-    }
-    return false;
+    return rules.some((rule) => matchesPathRule(pathname, rule, locales));
 }
 //# sourceMappingURL=crawl.js.map

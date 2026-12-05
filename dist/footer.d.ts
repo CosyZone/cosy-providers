@@ -19,6 +19,8 @@ export interface FooterItem {
     readonly href: string | ((context: FooterContext) => string);
     readonly target?: string;
     readonly rel?: string;
+    /** 是否为站外链接；渲染层据此决定 `target` / `rel`（未显式给出时）。 */
+    readonly external?: boolean;
 }
 /** Footer 中的一列（含列标题与链接项）。 */
 export interface FooterColumn {

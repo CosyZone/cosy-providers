@@ -21,6 +21,15 @@ export interface HeaderItem {
 	readonly id: string;
 	readonly href: string | ((context: HeaderContext) => string);
 	readonly order?: number;
+	/**
+	 * 导航项的可见文案。
+	 *
+	 * 缺省时渲染层按 `id` 自行解析文案（例如从 i18n 目录或站点配置），
+	 * 因此只把 Header 当链接注册表使用的宿主可以省略本字段。
+	 */
+	readonly title?: string;
+	/** 是否为站外链接；渲染层据此决定 `target` / `rel`。 */
+	readonly external?: boolean;
 }
 
 /** Header 动作按钮：由插件在页面上下文中动态注册。 */
