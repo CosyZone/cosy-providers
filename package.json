@@ -1,6 +1,6 @@
 {
 	"name": "@coffic/providers",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "统一 Provider 契约 + 默认实现：Footer / Header / Home / I18n / Layout / Routes / Crawl（依赖 @coffic/cosy-kernel，供 cofficlab 与 kuaiyizhi-web 共享）",
 	"type": "module",
 	"license": "MIT",

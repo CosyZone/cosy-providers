@@ -52,7 +52,14 @@ export type FooterWidgetSlot = "columns" | "bottom";
 export interface FooterWidget {
 	readonly id: string;
 	readonly slot: FooterWidgetSlot;
-	readonly component: (props: unknown) => unknown;
+	/**
+	 * 组件本身，形状由渲染层决定。
+	 *
+	 * 刻意不约束为函数签名：契约包不能依赖 Astro 的 `AstroComponentFactory`
+	 * 类型，而 Astro 组件也无法赋值给 `(props: unknown) => unknown`。
+	 * 渲染层按自身框架的组件类型断言后使用。
+	 */
+	readonly component: unknown;
 	readonly order?: number;
 }
 
