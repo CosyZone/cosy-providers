@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@coffic/cosy-kernel':
-        specifier: github:CosyZone/CosyKernel#v0.1.0
-        version: https://codeload.github.com/CosyZone/CosyKernel/tar.gz/58102a3c357c2a852ab232f2e5a7b382592050dc
+        specifier: github:CosyZone/cosy-kernel#v0.1.0
+        version: https://codeload.github.com/CosyZone/cosy-kernel/tar.gz/58102a3c357c2a852ab232f2e5a7b382592050dc
       '@types/node':
         specifier: ^24.12.4
         version: 24.19.2
@@ -20,8 +20,8 @@ importers:
 
 packages:
 
-  '@coffic/cosy-kernel@https://codeload.github.com/CosyZone/CosyKernel/tar.gz/58102a3c357c2a852ab232f2e5a7b382592050dc':
-    resolution: {gitHosted: true, integrity: sha512-OoyShuH0Lzole8Un4tQRqm9r33Ikmc0EQpMQxNtymA3BJySeABrnjG0Btp0q9/FDYSPHgHr0r/sx79hsQzgGng==, tarball: https://codeload.github.com/CosyZone/CosyKernel/tar.gz/58102a3c357c2a852ab232f2e5a7b382592050dc}
+  '@coffic/cosy-kernel@https://codeload.github.com/CosyZone/cosy-kernel/tar.gz/58102a3c357c2a852ab232f2e5a7b382592050dc':
+    resolution: {gitHosted: true, integrity: sha512-YmHa9As0VJjZAAFXBGFfSazzcjBOOcxGIQCq1JflQQ86Jj6lDJEAxIFDH8lHdpMiksyBpu3JyvM8SONSuI1yeg==, tarball: https://codeload.github.com/CosyZone/cosy-kernel/tar.gz/58102a3c357c2a852ab232f2e5a7b382592050dc}
     version: 0.1.0
     engines: {node: '>=20.0.0'}
 
@@ -38,7 +38,7 @@ packages:
 
 snapshots:
 
-  '@coffic/cosy-kernel@https://codeload.github.com/CosyZone/CosyKernel/tar.gz/58102a3c357c2a852ab232f2e5a7b382592050dc': {}
+  '@coffic/cosy-kernel@https://codeload.github.com/CosyZone/cosy-kernel/tar.gz/58102a3c357c2a852ab232f2e5a7b382592050dc': {}
 
   '@types/node@24.19.2':
     dependencies:

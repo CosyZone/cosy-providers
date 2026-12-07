@@ -63,13 +63,13 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/CosyZone/CosyProviders.git"
+		"url": "git+https://github.com/CosyZone/cosy-providers.git"
 	},
 	"peerDependencies": {
 		"@coffic/cosy-kernel": ">=0.1.0"
 	},
 	"devDependencies": {
-		"@coffic/cosy-kernel": "github:CosyZone/CosyKernel#v0.1.0",
+		"@coffic/cosy-kernel": "github:CosyZone/cosy-kernel#v0.1.0",
 		"@types/node": "^24.12.4",
 		"typescript": "^5.9.3"
 	}

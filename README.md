@@ -21,7 +21,7 @@
 ## 安装
 
 ```bash
-pnpm add @coffic/providers@github:CosyZone/CosyProviders#v0.1.0
+pnpm add @coffic/providers@github:CosyZone/cosy-providers#v0.1.0
 ```
 
 ## 使用示例
